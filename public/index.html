@@ -8,7 +8,7 @@ nav button.on{background:#4da3ff;color:#fff;border-color:#4da3ff;font-weight:700
 section{display:none}section.on{display:block}
 .card{background:#131e33;border:1px solid #26334d;border-radius:14px;padding:14px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.role{font-size:12px;color:#9fb0cc}.name{font-size:18px;font-weight:700}
+.role{font-size:12px;color:#9fb0cc}.name{font-size:18px;font-weight:700}.en{font-size:12px;color:#9fb0cc}.prof{display:flex;gap:12px;align-items:center}.prof img{width:64px;height:64px;border-radius:14px;object-fit:cover;object-position:center 20%}.prof.big img{width:88px;height:88px}
 .cards{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:14px 0}
 .card .kid{font-size:13px;color:#9fb0cc}.card .big{font-size:30px;font-weight:800;margin:2px 0}
 .card .row{display:flex;justify-content:space-between;color:#c6d2e8;font-size:13px;padding:2px 0}
@@ -29,33 +29,38 @@ ul{margin:6px 0;padding-left:18px;line-height:1.7}
 input{background:#0b1220;color:#fff;border:1px solid #26334d;border-radius:8px;padding:8px;width:130px}
 label{display:block;margin:8px 0;color:#c6d2e8;font-size:14px}
 @media(max-width:900px){.cards{grid-template-columns:1fr}.vsmark{display:none}.vs{grid-template-columns:1fr 1fr;gap:8px}table{font-size:11px}td,th{padding:5px 3px}.card .big{font-size:24px}}
+
+h1{cursor:pointer}
+.desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin:18px 0}
+.icon{background:#16233c;border:1px solid #26334d;border-radius:18px;padding:18px 6px;text-align:center;cursor:pointer;color:#e8edf7;font-size:15px}
+.icon .em{display:block;font-size:30px;margin-bottom:8px}
+.icon:active{background:#1e2f4f}
+.intro{margin-top:28px;border-top:1px solid #26334d;padding-top:14px}
 </style></head>
 <body>
 <h1>KOR 1788</h1>
 <p class="sub">1788서버 KOR 연맹</p>
 <nav id="tabs"></nav>
 
-<section id="tab-home">
- <div class="card"><div class="role">R5(국왕)</div><div class="name">규르쉐쉐</div></div>
+<section id="tab-landing">
+ <div class="desk" id="desk"></div>
+ <div class="intro"><h2>연맹 소개</h2>
+ <div class="card"><div class="prof big"><img src="img/gyur.jpg" alt="규르쉐쉐"><div><div class="role">R5(국왕)</div><div class="name">규르쉐쉐</div><div class="en">Gyur</div></div></div></div>
  <h3>R4(운영진)</h3>
  <div class="grid">
-  <div class="card"><div class="name">8282</div></div>
-  <div class="card"><div class="name">산타 카리나</div></div>
-  <div class="card"><div class="name">에티켓</div></div>
-  <div class="card"><div class="name">라누</div></div>
-  <div class="card"><div class="name">이웃집토토로</div></div>
+  <div class="card"><div class="prof"><img src="img/n8282.jpg" alt="8282"><div><div class="name">8282</div><div class="en">8282</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/karina.jpg" alt="산타 카리나"><div><div class="name">산타 카리나</div><div class="en">Santa Karina</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/etiquette.jpg" alt="에티켓"><div><div class="name">에티켓</div><div class="en">Etiquette</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/ranu.jpg" alt="라누"><div><div class="name">라누</div><div class="en">Ranu</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/totoro.jpg" alt="이웃집토토로"><div><div class="name">이웃집토토로</div><div class="en">Totoro</div></div></div></div>
  </div>
  <h3>보디가드</h3>
  <div class="grid">
-  <div class="card"><div class="name">실버스톤</div></div>
-  <div class="card"><div class="name">부산사나이</div></div>
-  <div class="card"><div class="name">전주아빠</div></div>
+  <div class="card"><div class="prof"><img src="img/silver.jpg" alt="실버스톤"><div><div class="name">실버스톤</div><div class="en">Silverstone</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/busan.jpg" alt="부산사나이"><div><div class="name">부산사나이</div><div class="en">Busan</div></div></div></div>
+  <div class="card"><div class="prof"><img src="img/jeonju.jpg" alt="전주아빠"><div><div class="name">전주아빠</div><div class="en">Jeonju</div></div></div></div>
  </div>
- <div class="card"><h3>내 숫자</h3>
-  <label>개인 전투력 <input id="myPower" inputmode="numeric"></label>
-  <label>집결 병력수 <input id="myRally" inputmode="numeric" value="95000"></label>
-  <p class="sub">이 기기에만 저장돼요.</p>
- </div>
+</div>
 </section>
 
 <section id="tab-schedule"><div class="card"><h3>일정</h3><p class="sub">서버 열린 날짜 기준 주기 계산으로 채워질 자리예요. 시간은 한국시간(KST) 기준, 겜시간은 UTC예요.</p></div></section>
@@ -81,7 +86,7 @@ label{display:block;margin:8px 0;color:#c6d2e8;font-size:14px}
 <section id="tab-gear"><div class="card"><h3>장비</h3><p class="sub">영웅장비와 영주장비 강화 순서가 정리될 자리예요.</p></div></section>
 
 <section id="tab-shop"><div class="card"><h3>상점 효율 · 계산</h3>
- <label>가격(원) <input id="price" inputmode="numeric"></label>
+ <h3>내 숫자</h3><label>개인 전투력 <input id="myPower" inputmode="numeric"></label><label>집결 병력수 <input id="myRally" inputmode="numeric" value="95000"></label><p class="sub">이 기기에만 저장돼요.</p><h3>효율 계산</h3><label>가격(원) <input id="price" inputmode="numeric"></label>
  <label>구성 가치(원 환산) <input id="value" inputmode="numeric"></label>
  <p id="eff" class="sub">가격과 가치를 넣으면 할인율이 나와요.</p>
 </div></section>
@@ -94,22 +99,29 @@ label{display:block;margin:8px 0;color:#c6d2e8;font-size:14px}
 </section>
 
 <script>
-const TABS=[['home','홈'],['schedule','일정'],['bear','곰'],['arena','아레나'],['hero','영웅'],['master','거장'],['pet','펫'],['gear','장비'],['shop','상점 효율·계산'],['kvk','KVK']];
+const TABS=[['schedule','일정','📅'],['kvk','KVK','⚔️'],['bear','곰','🐻'],['arena','아레나','🏟️'],['hero','영웅','🦸'],['master','거장','🎩'],['pet','펫','🐾'],['gear','장비','🛡️'],['shop','상점 효율·계산','🛒']];
 const nav=document.getElementById('tabs');
-TABS.forEach(([id,label],i)=>{
+const desk=document.getElementById('desk');
+function show(id){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  if(id==='kvk'&&!window._kvkLoaded){window._kvkLoaded=true;loadKvk();}
+  window.scrollTo(0,0);
+}
+TABS.forEach(([id,label,em])=>{
   const b=document.createElement('button');
-  b.textContent=label;
-  b.onclick=()=>{
-    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById('tab-'+id).classList.add('on');
-    if(id==='kvk'&&!window._kvkLoaded){window._kvkLoaded=true;loadKvk();}
-  };
-  if(i===0)b.classList.add('on');
+  b.textContent=label;b.dataset.id=id;
+  b.onclick=()=>show(id);
   nav.appendChild(b);
+  const d=document.createElement('button');
+  d.className='icon';
+  d.innerHTML='<span class="em">'+em+'</span>'+label;
+  d.onclick=()=>show(id);
+  desk.appendChild(d);
 });
-document.getElementById('tab-home').classList.add('on');
+document.querySelector('h1').onclick=()=>show('landing');
+document.getElementById('tab-landing').classList.add('on');
 ['myPower','myRally'].forEach(id=>{
   const el=document.getElementById(id);
   const saved=localStorage.getItem(id);

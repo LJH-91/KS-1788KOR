@@ -2,13 +2,13 @@
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:radial-gradient(1000px 500px at 20% -10%,#1d335c 0,#0b1220 55%);color:#e8edf7;margin:0;padding:20px;max-width:1180px;margin-inline:auto;min-height:100vh}
 h1{margin:0;font-size:30px}h2{margin:14px 0 6px}h3{margin:6px 0 8px}.sub{color:#9fb0cc;margin:4px 0}
-nav{display:none;gap:6px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);padding:8px 0;z-index:5}nav.show{display:flex}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);padding:8px 0;z-index:5}
 nav button{background:#16233c;color:#c6d2e8;border:1px solid #26334d;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
 nav button.on{background:#4da3ff;color:#fff;border-color:#4da3ff;font-weight:700}
 section{display:none}section.on{display:block}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:14px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.role{font-size:12px;color:#9fb0cc}.name{font-size:18px;font-weight:700}.en{font-size:12px;color:#9fb0cc}.prof{display:flex;gap:12px;align-items:center}.prof img{width:64px;height:64px;border-radius:14px;object-fit:cover;object-position:center 20%}.prof.big img{width:88px;height:88px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:10px 12px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.role{font-size:12px;color:#9fb0cc}.name{font-size:18px;font-weight:700}.en{font-size:12px;color:#9fb0cc}.prof{display:flex;gap:12px;align-items:center}.prof img{width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:center 20%}.prof.big img{width:72px;height:72px}
 .cards{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:14px 0}
 .card .kid{font-size:13px;color:#9fb0cc}.card .big{font-size:30px;font-weight:800;margin:2px 0}
 .card .row{display:flex;justify-content:space-between;color:#c6d2e8;font-size:13px;padding:2px 0}
@@ -49,13 +49,8 @@ h1{cursor:pointer}
 <nav id="tabs"></nav>
 
 <section id="tab-landing">
- <div class="strip">
-  <div class="card" onclick="show('kvk')"><div class="role">KVK 상대</div><div class="v">1817서버</div><div class="en">상위 30 비교 보기</div></div>
-  <div class="card" onclick="show('schedule')"><div class="role">일정</div><div class="v">이벤트 주기</div><div class="en">한국시간 기준</div></div>
-  <div class="card" onclick="show('bear')"><div class="role">곰사냥</div><div class="v">페트라 · 로사</div><div class="en">리더 최고 조합</div></div>
- </div>
- <div id="desk"></div>
- <div class="intro"><h2>연맹 소개</h2>
+ 
+ <h2>연맹 소개</h2>
  <div class="card"><div class="prof big"><img src="img/gyur.jpg" alt="규르쉐쉐"><div><div class="role">R5(국왕)</div><div class="name">규르쉐쉐</div><div class="en">Gyur</div></div></div></div>
  <h3>R4(운영진)</h3>
  <div class="grid">
@@ -71,7 +66,6 @@ h1{cursor:pointer}
   <div class="card"><div class="prof"><img src="img/busan.jpg" alt="부산사나이"><div><div class="name">부산사나이</div><div class="en">Busan</div></div></div></div>
   <div class="card"><div class="prof"><img src="img/jeonju.jpg" alt="전주아빠"><div><div class="name">전주아빠</div><div class="en">Jeonju</div></div></div></div>
  </div>
-</div>
 </section>
 
 <section id="tab-schedule"><div class="card"><h3>일정</h3><p class="sub">서버 열린 날짜 기준 주기 계산으로 채워질 자리예요. 시간은 한국시간(KST) 기준, 겜시간은 UTC예요.</p></div></section>
@@ -110,40 +104,27 @@ h1{cursor:pointer}
 </section>
 
 <script>
-const TABS=[['schedule','일정','📅','지금 확인','이벤트 주기와 시간'],['kvk','KVK','⚔️','지금 확인','1817 상위 30 비교'],['bear','곰','🐻','전투','리더·조이너와 비율'],['arena','아레나','🏟️','전투','방어팀 구성'],['hero','영웅','🦸','성장','세대별 육성 판단'],['master','거장','🎩','성장','거장별 역할'],['pet','펫','🐾','성장','세대별 펫과 먹이'],['gear','장비','🛡️','성장','강화 순서'],['shop','상점 효율·계산','🛒','계산','할인율과 가치 비교']];
+const TABS=[['schedule','일정'],['kvk','KVK'],['bear','곰'],['arena','아레나'],['hero','영웅'],['master','거장'],['pet','펫'],['gear','장비'],['shop','상점 효율·계산']];
 const nav=document.getElementById('tabs');
-const desk=document.getElementById('desk');
-function show(id){
-  document.getElementById('tabs').classList.toggle('show',id!=='landing');
+function show(id,push=true){
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
   document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
   document.getElementById('tab-'+id).classList.add('on');
   if(id==='kvk'&&!window._kvkLoaded){window._kvkLoaded=true;loadKvk();}
+  if(push)history.pushState({id},'','#'+id);
   window.scrollTo(0,0);
 }
-let lastGroup='';
-TABS.forEach(([id,label,em,group,desc])=>{
+TABS.forEach(([id,label])=>{
   const b=document.createElement('button');
   b.textContent=label;b.dataset.id=id;
   b.onclick=()=>show(id);
   nav.appendChild(b);
-  if(group!==lastGroup){
-    lastGroup=group;
-    const g=document.createElement('div');
-    g.className='group';g.textContent=group;
-    desk.appendChild(g);
-    const grid=document.createElement('div');
-    grid.className='desk';grid.id='desk-'+group;
-    desk.appendChild(grid);
-  }
-  const d=document.createElement('button');
-  d.className='icon';
-  d.innerHTML='<span class="em">'+em+'</span>'+label+'<small>'+desc+'</small>';
-  d.onclick=()=>show(id);
-  document.getElementById('desk-'+group).appendChild(d);
 });
 document.querySelector('h1').onclick=()=>show('landing');
-document.getElementById('tab-landing').classList.add('on');
+window.addEventListener('popstate',e=>show((e.state&&e.state.id)||'landing',false));
+const startId=(location.hash||'').slice(1);
+history.replaceState({id:startId||'landing'},'',location.href);
+show(TABS.some(t=>t[0]===startId)?startId:'landing',false);
 
 function eff(){
   const p=Number(document.getElementById('price').value),v=Number(document.getElementById('value').value);

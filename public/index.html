@@ -1,1 +1,18 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOR 1788</title></head><body style="font-family:sans-serif;background:#0b1220;color:#fff;padding:24px"><h1>KOR 1788</h1><p>R5(국왕) 규르쉐쉐</p><p id="kvk">KVK 1788 대 1817 · 확인 중</p><script>fetch('/api/kvk').then(r=>r.json()).then(d=>{document.getElementById('kvk').textContent='KVK '+d.home+' 대 '+d.away+' · '+d.status+(d.updatedAt?' · 마지막 종합 '+d.updatedAt:'')})</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOR 1788</title>
+<style>body{font-family:sans-serif;background:#0b1220;color:#fff;padding:20px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #26334d;padding:6px;text-align:right}td:nth-child(2),th:nth-child(2){text-align:left}.wrap{overflow-x:auto}</style></head>
+<body><h1>KOR 1788</h1><p>R5(국왕) 규르쉐쉐</p><h2 id="t">KVK 1788 대 1817</h2><p id="s">확인 중</p><div id="out"></div>
+<script>
+const cols=[['personal_power','개인'],['hero_total','총영웅'],['single_hero','단일영웅'],['mystic_trial','신비한 시련'],['master_power','거장'],['pet_power','펫'],['research_power','연구']];
+const fmt=v=>v==null?'-':Number(v).toLocaleString();
+fetch('/api/kvk').then(r=>r.json()).then(d=>{
+ document.getElementById('s').textContent=d.status+(d.updatedAt?' · 마지막 종합 '+new Date(d.updatedAt).toLocaleString('ko-KR'):'');
+ let h='';
+ for(const kid of [d.home,d.away]){
+  const rows=(d.rows&&d.rows[kid])||[];
+  h+='<h3>'+kid+'서버 상위 '+rows.length+'</h3><div class="wrap"><table><tr><th>순위</th><th>이름</th>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>';
+  rows.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+p.name+'</td>'+cols.map(c=>'<td>'+fmt(p[c[0]])+'</td>').join('')+'</tr>'});
+  h+='</table></div>';
+ }
+ document.getElementById('out').innerHTML=h;
+}).catch(e=>{document.getElementById('s').textContent='불러오기 실패'});
+</script></body></html>

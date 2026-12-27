@@ -7,9 +7,11 @@ async function ensure(env){
     payload TEXT, updated_at TEXT)`).run();
 }
 async function board(env,kid,name){
+  const key=String(env.MIGHTPULSE_API_KEY||'').trim().replace(/^["']|["']$/g,'');
+  if(!key) throw new Error('키 없음: MIGHTPULSE_API_KEY가 비어 있음');
   const r=await fetch(`https://api.mightpulse.com/v1/kingdoms/${kid}/ranks?board=${name}&limit=30`,{
-    headers:{Authorization:`Bearer ${env.MIGHTPULSE_API_KEY}`}});
-  if(!r.ok) throw new Error(name+' '+kid+' '+r.status);
+    headers:{Authorization:`Bearer ${key}`,'X-Api-Key':key}});
+  if(!r.ok){ const t=(await r.text()).slice(0,120); throw new Error(name+' '+kid+' '+r.status+' '+t); }
   const d=await r.json();
   return d.rows||d.ranks||d.board?.rows||d.players||[];
 }

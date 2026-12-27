@@ -6,7 +6,5 @@ export default {
     }
     return env.ASSETS.fetch(request);
   },
-  async scheduled(event, env, ctx) {
-    // KVK 3시간 단위 종합 자리. MightPulse 키 연결 후 수집 코드가 들어간다.
-  }
+  async scheduled(event, env, ctx) {}
 };

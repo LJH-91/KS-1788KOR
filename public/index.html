@@ -2,10 +2,10 @@
 <style>
 :root{--bg:#0a0f1a;--panel:#111827;--panel2:#162033;--line:#22304a;--txt:#eef2f9;--mut:#93a4bf;--acc:#5aa2ff;--gold:#f2c14e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 15% -5%,#1b2f55 0,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;font-size:15px;line-height:1.55}
-header{position:sticky;top:0;z-index:10;background:rgba(10,15,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:static;background:rgba(10,15,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .bar{display:flex;align-items:center;gap:22px;padding:14px 0 10px}
-.logo{font-size:22px;font-weight:800;letter-spacing:.02em;cursor:pointer;white-space:nowrap}.logo span{color:var(--acc)}
+.logo{line-height:1.3;padding:2px 0;font-size:22px;font-weight:800;letter-spacing:.02em;cursor:pointer;white-space:nowrap}.logo span{color:var(--acc)}
 .tag{color:var(--mut);font-size:13px}
 nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
 nav button{background:transparent;border:0;color:var(--mut);font-size:14.5px;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -69,12 +69,22 @@ tbody tr{cursor:pointer}
 </section>
 
 <section id="tab-schedule"><div class="kicker">Calendar</div><h2>일정</h2>
- <p class="lead">시간은 한국시간(KST) 기준이에요. 겜시간은 UTC라서 한국시간이 9시간 빨라요.</p>
- <div class="grid">
-  <div class="card"><h4>곰사냥</h4><p>연맹 공지로 정한 시간에 집결해요. 리더와 조이너는 곰 메뉴에서 확인해요.</p></div>
-  <div class="card"><h4>KVK</h4><p>상대는 1817서버예요. 준비 단계에서는 자원과 가속을 아껴요.</p></div>
-  <div class="card"><h4>이벤트 주기</h4><p>서버 열린 날짜 기준 주기 계산을 이 자리에 붙일 거예요.</p></div>
- </div><h3>시간 변환</h3><div class="card"><label>겜시간(UTC) 시 <input id="utcH" inputmode="numeric" value="12"></label><div class="result" id="kstOut"></div></div><h3>서버 나이 계산</h3><div class="card"><label>서버 열린 날 <input id="openDate" type="date" value="2026-09-01"></label><div class="result" id="ageOut"></div><p>열린 날을 넣으면 오늘 기준 며칠째인지 나와요. 세대와 이벤트 주기는 이 날짜 기준으로 맞춰요.</p></div></section>
+ <p class="lead">1788서버는 2026년 3월 1일 기준으로 계산해요. 시간은 한국시간(KST), 게임 시간은 UTC라 한국시간이 9시간 빨라요.</p>
+ <div class="card"><div class="role">오늘 기준</div><div class="big-num" id="ageOut"></div><p id="nextGen"></p></div>
+ <h3>세대 일정</h3>
+ <div class="card" style="overflow-x:auto"><table>
+ <tr><th>세대</th><th>영웅</th><th>펫</th><th>거장</th></tr>
+ <tr><td>1세대</td><td>개막</td><td>약 55일</td><td>-</td></tr>
+ <tr><td>2세대</td><td>약 50일</td><td>약 72일</td><td>-</td></tr>
+ <tr><td>3세대</td><td>약 113일</td><td>약 113일</td><td>약 113일</td></tr>
+ <tr><td>4세대</td><td>약 197일</td><td>약 197일</td><td>-</td></tr>
+ <tr><td>5세대</td><td>약 281일</td><td>약 281일</td><td>-</td></tr>
+ <tr><td>6세대</td><td>약 365일</td><td>약 365일</td><td>-</td></tr></table></div>
+ <h3>시간 변환</h3>
+ <div class="card"><label>게임 시간(UTC) 시 <input id="utcH" inputmode="numeric" value="12"></label><div class="result" id="kstOut"></div></div>
+ <h3>일정 출처</h3><div class="card">
+<p><a href="https://kingshotoptimizer.com/kingdom-timeline/1788/" target="_blank" rel="noopener">1788 신규 업데이트 일정</a></p>
+<p><a href="https://kingshotoptimizer.com/kingdom-calendar/1788/" target="_blank" rel="noopener">1788 주기성 이벤트 일정</a></p></div></section>
 
 <section id="tab-kvk"><div class="kicker">Kingdom vs Kingdom</div><h2>KVK 1788 대 1817</h2>
  <p class="lead" id="s">확인 중</p><div id="summary"></div>
@@ -95,22 +105,43 @@ tbody tr{cursor:pointer}
   <label>기병 % <input id="bearCav" inputmode="numeric" value="10"></label>
   <div class="result" id="bearOut"></div>
   <p>궁병은 나머지예요. 조이너 본인 데미지는 자기 병력수와 비율, TG 단계로 정해져요.</p>
- </div><h3>비율 기준</h3><div class="card"><table><tr><th>구성</th><th>보병 / 기병 / 궁병</th><th>쓰는 경우</th></tr><tr><td>기본</td><td>1 / 10 / 89</td><td>궁병 위주 기본형</td></tr><tr><td>극단형</td><td>1 / 1 / 98</td><td>기병 스킬이 필요 없을 때 검토</td></tr><tr><td>안정형</td><td>10 / 20 / 70</td><td>세대가 낮거나 궁병이 부족할 때</td></tr></table><p>기병 없이 스킬이 안 터지면 리틀페라를 활용해요.</p></div><h3>조이너 순서</h3><div class="card"><p>첸코 · 아마네 · 연우 · 마르고 · 비비안 순으로 보고, 앞 4명의 원정 첫 스킬이 적용돼요. 비비안은 있어도 없어도 데미지 차이를 비교해서 정해요.</p></div></section>
+ </div><h3>비율 기준</h3><div class="card"><table><tr><th>구성</th><th>보병 / 기병 / 궁병</th><th>쓰는 경우</th></tr><tr><td>기본</td><td>1 / 10 / 89</td><td>궁병 위주 기본형</td></tr><tr><td>극단형</td><td>1 / 1 / 98</td><td>기병 스킬이 필요 없을 때 검토</td></tr><tr><td>안정형</td><td>10 / 20 / 70</td><td>세대가 낮거나 궁병이 부족할 때</td></tr></table><p>기병 없이 스킬이 안 터지면 리틀페라를 활용해요.</p></div><h3>조이너 순서</h3><div class="card"><p>첸코 · 아마네 · 연우 · 마르고 · 비비안 순으로 보고, 앞 4명의 원정 첫 스킬이 적용돼요. 비비안은 있어도 없어도 데미지 차이를 비교해서 정해요.</p></div><h3>내 정보로 최적 비율</h3>
+ <div class="card">
+  <label>지금 세대 <input id="bearGen" inputmode="numeric" value="5"></label>
+  <label>병사 단계(TG) <input id="bearTG" inputmode="numeric" value="5"></label>
+  <label>보병 공격력 % <input id="infAtk" inputmode="numeric" value="0"></label>
+  <label>보병 치명타 % <input id="infLeth" inputmode="numeric" value="0"></label>
+  <label>기병 공격력 % <input id="cavAtk" inputmode="numeric" value="0"></label>
+  <label>기병 치명타 % <input id="cavLeth" inputmode="numeric" value="0"></label>
+  <label>궁병 공격력 % <input id="bearAtk" inputmode="numeric" value="0"></label>
+  <label>궁병 치명타 % <input id="bearLeth" inputmode="numeric" value="0"></label>
+  <label>베라(Valora) 보유 <input id="bearMaster" type="checkbox" style="width:auto"></label>
+  <label>전투 펫 보유 <input id="bearPet" type="checkbox" style="width:auto"></label>
+  <div class="result" id="bearRec"></div>
+  <p>데미지는 병력수 제곱근에 공격력과 치명타를 곱한 값으로 계산해요. 궁병은 곰(보병)에게 10% 추가 데미지가 붙어요.</p>
+ </div></section>
 
 <section id="tab-arena"><div class="kicker">Arena</div><h2>아레나</h2>
  <p class="lead">방어팀은 상대가 보고 치는 팀이라, 공격팀보다 교체 시기가 중요해요.</p>
  <div class="grid">
-  <div class="card"><h4>기본 원칙</h4><p>가장 강한 영웅 3명을 앞에 세우고, 전무(Widget) 레벨이 높은 영웅을 우선해요.</p></div>
+  <div class="card"><h4>기본 원칙</h4><p>앞줄 2명이 탱커, 뒷줄 3명이 딜러예요. 총 5명이에요., 전무(Widget) 레벨이 높은 영웅을 우선해요.</p></div>
   <div class="card"><h4>세대 교체</h4><p>새 세대 영웅은 별과 전무가 받쳐줄 때 교체해요. 나오자마자 바꾸면 약해져요.</p></div>
- </div><h3>교체 체크</h3><div class="card"><ul><li>새 영웅 별과 전무가 기존 영웅을 넘었는지 봐요</li><li>약점이 드러나는 방어 조합은 피해요</li></ul></div><h3>내 방어팀</h3><div class="card"><label>1번 영웅 <input id="arena1"></label><label>2번 영웅 <input id="arena2"></label><label>3번 영웅 <input id="arena3"></label><p>이 기기에 저장돼요.</p></div></section>
+ </div><h3>교체 체크</h3><div class="card"><ul><li>새 영웅 별과 전무가 기존 영웅을 넘었는지 봐요</li><li>약점이 드러나는 방어 조합은 피해요</li></ul></div><h3>내 방어팀</h3><div class="card"><label>1번 영웅 <input id="arena1"></label><label>2번 영웅 <input id="arena2"></label><label>3번 영웅(뒷줄) <input id="arena3"></label><label>4번 영웅(뒷줄) <input id="arena4"></label><label>5번 영웅(뒷줄) <input id="arena5"></label><p>이 기기에 저장돼요.</p></div><h3>아레나 팀 계산기 (앞줄 2 · 뒷줄 3)</h3><div class="card"><label>앞1 세대 <input id="aG1" inputmode="numeric" value="5"></label><label>앞1 성급 <input id="aS1" inputmode="numeric" value="5"></label><label>앞2 세대 <input id="aG2" inputmode="numeric" value="4"></label><label>앞2 성급 <input id="aS2" inputmode="numeric" value="5"></label><label>뒤1 세대 <input id="aG3" inputmode="numeric" value="5"></label><label>뒤1 성급 <input id="aS3" inputmode="numeric" value="5"></label><label>뒤2 세대 <input id="aG4" inputmode="numeric" value="4"></label><label>뒤2 성급 <input id="aS4" inputmode="numeric" value="5"></label><label>뒤3 세대 <input id="aG5" inputmode="numeric" value="5"></label><label>뒤3 성급 <input id="aS5" inputmode="numeric" value="3"></label><div class="result" id="arenaCalc"></div><p>앞줄은 버티는 힘, 뒷줄은 때리는 힘으로 나눠 계산해요.</p></div></section>
 
 <section id="tab-hero"><div class="kicker">Heroes</div><h2>영웅</h2>
- <p class="lead">세대별로 누구를 키우고 누구를 건너뛸지 정해요.</p>
+ <p class="lead">세대별로 누구를 키우고 누구를 건너뛸지 정해요.</p><h3>내 영웅 저장</h3><div class="card">
+<label>내 세대 <input id="myGen" inputmode="numeric" value="5"></label>
+<label>보병 영웅 <input id="myInf" placeholder="예: 알카 5성"></label>
+<label>기병 영웅 <input id="myCav" placeholder="예: 페트라 5성"></label>
+<label>궁병 영웅 <input id="myArc" placeholder="예: 로사 5성"></label>
+<p>입력하면 자동 저장돼요.</p></div>
+<div class="card"><b>최고의 집결</b><div class="result" id="bestRally"></div></div>
+<div class="card"><b>영웅 교체 시기</b><p>아래 영웅 교체 계산기에서 지금 영웅과 새 영웅을 비교해요.</p></div>
  <div class="grid">
   <div class="card"><h4>5세대</h4><p>건너뛰기 세대로 봐요. 1~2명만 육성하고, 공조는 아껴요.</p></div>
   <div class="card"><h4>6세대 양</h4><p>궁병 양을 위해 공조와 자원을 모아둬요.</p></div>
   <div class="card"><h4>곰 핵심</h4><p>페트라 · 로사가 리더, 첸코 · 아마네 · 연우 · 마르고 · 비비안이 조이너예요.</p></div>
- </div><h3>세대 판단표</h3><div class="card"><table><tr><th>세대</th><th>판단</th><th>이유</th></tr><tr><td>5세대</td><td>1~2명만</td><td>건너뛰기 세대, 공조는 6세대 양 대비</td></tr><tr><td>6세대 양</td><td>집중 육성</td><td>궁병 핵심으로 보고 자원을 모아둠</td></tr></table></div><h3>육성 체크</h3><div class="card"><ul><li>공조는 6세대 양 전까지 아껴요</li><li>5세대는 룰렛 위주로 1~2명만 봐요</li><li>마린과 마르고는 경기장 체감이 비슷해요</li></ul></div><h3>세대별 영웅표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>보병</th><th>기병</th><th>궁병</th><th>룰렛</th></tr><tr><td>1</td><td>개막</td><td>아마데우스 · 헬가</td><td>자벨</td><td>사울</td><td>사울</td></tr><tr><td>2</td><td>약 50일</td><td>조이</td><td>힐데</td><td>마린</td><td>조이</td></tr><tr><td>3</td><td>약 113일</td><td>에릭</td><td>페트라</td><td>예거</td><td>페트라</td></tr><tr><td>4</td><td>약 197일</td><td>알카</td><td>마르고</td><td>로사</td><td>로사</td></tr><tr><td>5</td><td>약 281일</td><td>용비</td><td>스루드</td><td>비비안</td><td>용비</td></tr><tr><td>6</td><td>약 365일</td><td>트리톤</td><td>소피아</td><td>양</td><td>소피아</td></tr></table></div></section>
+ </div><h3>세대 판단표</h3><div class="card"><table><tr><th>세대</th><th>판단</th><th>이유</th></tr><tr><td>5세대</td><td>1~2명만</td><td>건너뛰기 세대, 공조는 6세대 양 대비</td></tr><tr><td>6세대 양</td><td>집중 육성</td><td>궁병 핵심으로 보고 자원을 모아둠</td></tr></table></div><h3>육성 체크</h3><div class="card"><ul><li>공조는 6세대 양 전까지 아껴요</li><li>5세대는 룰렛 위주로 1~2명만 봐요</li><li>마린과 마르고는 경기장 체감이 비슷해요</li></ul></div><h3>세대별 영웅표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>보병</th><th>기병</th><th>궁병</th><th>룰렛</th></tr><tr><td>1</td><td>개막</td><td>아마데우스 · 헬가</td><td>자벨</td><td>사울</td><td>사울</td></tr><tr><td>2</td><td>약 50일</td><td>조이</td><td>힐데</td><td>마린</td><td>조이</td></tr><tr><td>3</td><td>약 113일</td><td>에릭</td><td>페트라</td><td>예거</td><td>페트라</td></tr><tr><td>4</td><td>약 197일</td><td>알카</td><td>마르고</td><td>로사</td><td>로사</td></tr><tr><td>5</td><td>약 281일</td><td>용비</td><td>스루드</td><td>비비안</td><td>용비</td></tr><tr><td>6</td><td>약 365일</td><td>트리톤</td><td>소피아</td><td>양</td><td>소피아</td></tr></table></div><h3>영웅 교체 계산기</h3><div class="card"><label>지금 영웅 세대 <input id="hGenA" inputmode="numeric" value="4"></label><label>지금 영웅 성급(0~5) <input id="hStarA" inputmode="numeric" value="5"></label><label>지금 전무 레벨(0~10) <input id="hGearA" inputmode="numeric" value="10"></label><label>새 영웅 세대 <input id="hGenB" inputmode="numeric" value="5"></label><label>새 영웅 성급(0~5) <input id="hStarB" inputmode="numeric" value="3"></label><label>새 전무 레벨(0~10) <input id="hGearB" inputmode="numeric" value="0"></label><div class="result" id="heroCalc"></div><p>성급은 공격·방어, 전무는 치명타·체력을 올려요. 세대 배율이 곱해져서 같은 성급이라도 수치가 달라요.</p></div></section>
 
 <section id="tab-master"><div class="kicker">Masters</div><h2>거장</h2>
  <p class="lead">거장은 병종과 역할이 갈려요. 이름 옆 영문을 같이 적었어요.</p>
@@ -123,14 +154,14 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>윌슨 (Wilson)</h4><p>후반 거장</p></div>
   <div class="card"><h4>아이나 (Aina)</h4><p>후반 거장</p></div>
   <div class="card"><h4>이스노 (Isno)</h4><p>후반 거장</p></div>
- </div><h3>보는 법</h3><div class="card"><p>거장은 병종 강화 방향이 갈려요. 주력 병종과 맞는 거장부터 올리고, 이름이 헷갈리면 영문 표기로 확인해요.</p></div><h3>우선순위</h3><div class="card"><table><tr><th>단계</th><th>보는 것</th></tr><tr><td>초반</td><td>베라 · 판</td></tr><tr><td>중반</td><td>로만 · 카스티야</td></tr><tr><td>후반</td><td>기네 · 윌슨 · 아이나 · 이스노</td></tr></table></div><h3>거장 역할표</h3><div class="card" style="overflow-x:auto"><table><tr><th>거장</th><th>담당</th><th>핵심</th></tr><tr><td>베라 (Valora)</td><td>곰사냥</td><td>곰 보상과 집결</td></tr><tr><td>판 (Pan)</td><td>일상 수입</td><td>채집 · 정보 임무 · 순금</td></tr><tr><td>로만 (Roman)</td><td>아레나</td><td>아레나 보상</td></tr><tr><td>카스티야 (Cassia)</td><td>전투</td><td>필드 전투 · 집결 규모</td></tr><tr><td>기네 (Guinevere)</td><td>소드랜드</td><td>소드랜드 보상 · 무료 치료</td></tr><tr><td>윌슨 (Wilson)</td><td>연맹 이벤트</td><td>연맹 이벤트 보상</td></tr><tr><td>아이나 (Aena)</td><td>상인 제국</td><td>카라반</td></tr><tr><td>이스노 (Isnor)</td><td>사라진 유적</td><td>유적 전투와 구리</td></tr></table></div></section>
+ </div><h3>보는 법</h3><div class="card"><p>거장은 병종 강화 방향이 갈려요. 주력 병종과 맞는 거장부터 올리고, 이름이 헷갈리면 영문 표기로 확인해요.</p></div><h3>우선순위</h3><div class="card"><table><tr><th>단계</th><th>보는 것</th></tr><tr><td>초반</td><td>베라 · 판</td></tr><tr><td>중반</td><td>로만 · 카스티야</td></tr><tr><td>후반</td><td>기네 · 윌슨 · 아이나 · 이스노</td></tr></table></div><h3>거장 역할표</h3><div class="card" style="overflow-x:auto"><table><tr><th>거장</th><th>담당</th><th>핵심</th></tr><tr><td>베라 (Valora)</td><td>곰사냥</td><td>곰 보상과 집결</td></tr><tr><td>판 (Pan)</td><td>일상 수입</td><td>채집 · 정보 임무 · 순금</td></tr><tr><td>로만 (Roman)</td><td>아레나</td><td>아레나 보상</td></tr><tr><td>카스티야 (Cassia)</td><td>전투</td><td>필드 전투 · 집결 규모</td></tr><tr><td>기네 (Guinevere)</td><td>소드랜드</td><td>소드랜드 보상 · 무료 치료</td></tr><tr><td>윌슨 (Wilson)</td><td>연맹 이벤트</td><td>연맹 이벤트 보상</td></tr><tr><td>아이나 (Aena)</td><td>상인 제국</td><td>카라반</td></tr><tr><td>이스노 (Isnor)</td><td>사라진 유적</td><td>유적 전투와 구리</td></tr></table></div><h3>거장 효과 계산기</h3><div class="card"><label>스킬 수치 % <input id="mPct" inputmode="numeric" value="10"></label><label>적용 전 내 수치 % <input id="mBase" inputmode="numeric" value="800"></label><div class="result" id="masterCalc"></div><p>거장 스킬 %를 넣으면 실제 전투 수치가 얼마나 오르는지 계산해요.</p></div></section>
 
 <section id="tab-pet"><div class="kicker">Pets</div><h2>펫</h2>
  <p class="lead">펫은 세대와 먹이 효율을 같이 봐야 해요.</p>
  <div class="grid">
   <div class="card"><h4>육성 원칙</h4><p>한 마리를 끝까지 올리는 게 여러 마리를 얕게 올리는 것보다 나아요.</p></div>
   <div class="card"><h4>먹이</h4><p>먹이는 이벤트 점수가 붙을 때 쓰는 게 효율이 좋아요.</p></div>
- </div><h3>먹이 쓰는 법</h3><div class="card"><ul><li>먹이는 한 마리에 몰아서 단계 돌파를 노려요</li><li>이벤트 점수가 붙는 날 쓰면 점수까지 챙겨요</li></ul></div><h3>단계 판단</h3><div class="card"><table><tr><th>상황</th><th>판단</th></tr><tr><td>단계 돌파 직전</td><td>먹이를 몰아서 돌파</td></tr><tr><td>이벤트 점수 날</td><td>먹이 사용으로 점수까지 챙김</td></tr><tr><td>평소</td><td>먹이 아껴두기</td></tr></table></div><h3>세대별 펫표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>펫</th><th>쓰임</th></tr><tr><td>1</td><td>약 55일</td><td>회색늑대 · 스라소니 · 들소</td><td>건설 · 체력 · 채집</td></tr><tr><td>2</td><td>약 72일</td><td>치타 · 무스</td><td>일상 · 전투</td></tr><tr><td>3</td><td>약 113일</td><td>사자 · 회색곰</td><td>일상 · 전투</td></tr><tr><td>4</td><td>약 197일</td><td>거대 코뿔소 · 거대 들소</td><td>전투</td></tr><tr><td>5</td><td>약 281일</td><td>검은표범 · 거대 무스</td><td>전투</td></tr><tr><td>6</td><td>약 365일</td><td>철갑 코끼리 · 백사자</td><td>전투</td></tr></table></div></section>
+ </div><h3>먹이 쓰는 법</h3><div class="card"><ul><li>먹이는 한 마리에 몰아서 단계 돌파를 노려요</li><li>이벤트 점수가 붙는 날 쓰면 점수까지 챙겨요</li></ul></div><h3>단계 판단</h3><div class="card"><table><tr><th>상황</th><th>판단</th></tr><tr><td>단계 돌파 직전</td><td>먹이를 몰아서 돌파</td></tr><tr><td>이벤트 점수 날</td><td>먹이 사용으로 점수까지 챙김</td></tr><tr><td>평소</td><td>먹이 아껴두기</td></tr></table></div><h3>세대별 펫표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>펫</th><th>쓰임</th></tr><tr><td>1</td><td>약 55일</td><td>회색늑대 · 스라소니 · 들소</td><td>건설 · 체력 · 채집</td></tr><tr><td>2</td><td>약 72일</td><td>치타 · 무스</td><td>일상 · 전투</td></tr><tr><td>3</td><td>약 113일</td><td>사자 · 회색곰</td><td>일상 · 전투</td></tr><tr><td>4</td><td>약 197일</td><td>거대 코뿔소 · 거대 들소</td><td>전투</td></tr><tr><td>5</td><td>약 281일</td><td>검은표범 · 거대 무스</td><td>전투</td></tr><tr><td>6</td><td>약 365일</td><td>철갑 코끼리 · 백사자</td><td>전투</td></tr></table></div><h3>펫 수치 계산기</h3><div class="card"><label>부대 공격 % <input id="pAtk" inputmode="numeric" value="0"></label><label>부대 방어 % <input id="pDef" inputmode="numeric" value="0"></label><label>궁병 치명타 제련 % <input id="pLeth" inputmode="numeric" value="0"></label><label>보병 체력 제련 % <input id="pHp" inputmode="numeric" value="0"></label><label>내 궁병 공격 % <input id="pMyAtk" inputmode="numeric" value="800"></label><label>내 궁병 치명타 % <input id="pMyLeth" inputmode="numeric" value="800"></label><div class="result" id="petCalc"></div><p>펫은 부대 공격·방어와 병종별 치명타·체력 제련이 따로 붙어요.</p></div></section>
 
 <section id="tab-gear"><div class="kicker">Gear</div><h2>장비</h2>
  <p class="lead">영웅장비는 그 영웅이 이끄는 행군에만, 영주장비는 모든 행군에 적용돼요.</p>
@@ -138,7 +169,11 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>영웅장비</h4><p>주력 리더 영웅부터 올려요. 아레나 팀에도 적용돼요.</p></div>
   <div class="card"><h4>영주장비</h4><p>모든 행군에 붙어서 꾸준한 가치가 있어요. 이벤트 점수 날에 맞춰 올려요.</p></div>
   <div class="card"><h4>전무 (Widget)</h4><p>영웅 전용 장비예요. 주력 영웅 위주로 올려요.</p></div>
- </div><h3>강화 순서</h3><div class="card"><ul><li>주력 리더 영웅장비부터 올려요</li><li>영주장비는 이벤트 점수 날에 맞춰 올려요</li><li>전무(Widget)는 주력 영웅 위주로 올려요</li></ul></div><h3>내 장비 메모</h3><div class="card"><label>다음 목표 <input id="gearGoal"></label><p>이 기기에 저장돼요.</p></div></section>
+ </div><h3>강화 순서</h3><div class="card"><ul><li>주력 리더 영웅장비부터 올려요</li><li>영주장비는 이벤트 점수 날에 맞춰 올려요</li><li>전무(Widget)는 주력 영웅 위주로 올려요</li></ul></div><h3>내 장비 메모</h3><div class="card"><label>다음 목표 <input id="gearGoal"></label><p>이 기기에 저장돼요.</p></div><h3>전무(전용장비) 계산기</h3><div class="card"><label>영웅 세대 <input id="gGen" inputmode="numeric" value="5"></label><label>지금 전무 레벨 <input id="gNow" inputmode="numeric" value="5"></label><label>목표 전무 레벨 <input id="gGoal" inputmode="numeric" value="10"></label><label>내 병종 치명타 % <input id="gLeth" inputmode="numeric" value="800"></label><div class="result" id="gearCalc"></div><p>전무 1레벨마다 기본 5%에 세대 배율이 곱해져요.</p></div><h3>영주 장비 · 영주 보석</h3><div class="card">
+<label>영주 장비 평균 단계 <input id="govGear" inputmode="numeric" value="0"></label>
+<label>영주 보석 평균 레벨 <input id="govCharm" inputmode="numeric" value="0"></label>
+<div class="result" id="govOut"></div>
+<p>영웅장비는 그 영웅 행군에만, 영주장비와 보석은 모든 행군에 적용돼요. 그래서 영주 쪽을 먼저 고르게 올리는 게 유리해요.</p></div></section>
 
 <section id="tab-shop"><div class="kicker">Shop</div><h2>상점 효율 · 계산</h2>
  <p class="lead">가격과 구성 가치를 넣으면 정상가 대비 할인율이 나와요.</p>
@@ -191,9 +226,36 @@ function eff(){
 }
 function kst(){var e=document.getElementById('utcH');if(!e)return;var h=Number(e.value)||0;document.getElementById('kstOut').textContent='한국시간 '+(h+9)%24+'시';}var ue=document.getElementById('utcH');if(ue){ue.addEventListener('input',kst);kst();}
 
-function age(){var e=document.getElementById('openDate');if(!e||!e.value)return;var d=Math.floor((Date.now()-new Date(e.value+'T00:00:00'))/86400000)+1;document.getElementById('ageOut').textContent='서버 '+d+'일째';localStorage.setItem('openDate',e.value);}
-var od=document.getElementById('openDate');if(od){var sv=localStorage.getItem('openDate');if(sv)od.value=sv;od.addEventListener('input',age);age();}
-['arena1','arena2','arena3','gearGoal'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var v=localStorage.getItem(id);if(v)e.value=v;e.addEventListener('input',function(){localStorage.setItem(id,e.value);});});
+['arena1','arena2','arena3','arena4','arena5','gearGoal'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var v=localStorage.getItem(id);if(v)e.value=v;e.addEventListener('input',function(){localStorage.setItem(id,e.value);});});
+
+
+(function(){var open=new Date('2026-03-01T00:00:00');var d=Math.floor((Date.now()-open)/86400000)+1;
+var a=document.getElementById('ageOut');if(a)a.textContent='서버 '+d+'일째';
+var gens=[[50,'2세대'],[113,'3세대'],[197,'4세대'],[281,'5세대'],[365,'6세대']];
+var n=gens.find(function(g){return d<g[0];});
+var ng=document.getElementById('nextGen');if(ng)ng.textContent=n?('다음은 '+n[1]+' 영웅, 약 '+(n[0]-d)+'일 남았어요.'):'6세대 이후예요.';})();
+function bearRec(){
+ var t=Number(document.getElementById('bearTotal').value)||95000;
+ var v=function(id){return Number(document.getElementById(id).value)||0;};
+ // base attack infantry:cavalry:archer = 1:3:4, archer +10% vs infantry bear
+ var s=[1*(1+v('infAtk')/100)*(1+v('infLeth')/100),
+        3*(1+v('cavAtk')/100)*(1+v('cavLeth')/100),
+        4*1.1*(1+v('bearAtk')/100)*(1+v('bearLeth')/100)];
+ // damage per type ~ sqrt(n)*s  -> optimal n proportional to s^2
+ var sq=s.map(function(x){return x*x;});
+ var sum=sq[0]+sq[1]+sq[2];
+ var pct=sq.map(function(x){return x/sum*100;});
+ var dmg=function(p){return s[0]*Math.sqrt(t*p[0]/100)+s[1]*Math.sqrt(t*p[1]/100)+s[2]*Math.sqrt(t*p[2]/100);};
+ var opt=dmg(pct), cur=dmg([1,10,89]);
+ var f=function(p){return Math.round(t*p/100).toLocaleString();};
+ document.getElementById('bearRec').innerHTML=
+  '최적 비율 '+pct.map(function(p){return p.toFixed(1);}).join(' / ')+
+  '<br>보병 '+f(pct[0])+' · 기병 '+f(pct[1])+' · 궁병 '+f(pct[2])+
+  '<br><span style="font-size:14px;color:#93a4bf">1/10/89 대비 데미지 '+(opt/cur*100-100>=0?'+':'')+(opt/cur*100-100).toFixed(2)+'%</span>';
+ ['bearGen','bearTG','bearAtk','bearLeth','infAtk','infLeth','cavAtk','cavLeth'].forEach(function(id){localStorage.setItem(id,document.getElementById(id).value);});
+}
+['bearGen','bearTG','bearAtk','bearLeth','infAtk','infLeth','cavAtk','cavLeth','bearTotal'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var v=localStorage.getItem(id);if(v)e.value=v;e.addEventListener('input',bearRec);});
+bearRec();
 
 ['price','value'].forEach(id=>document.getElementById(id).addEventListener('input',eff));
 const cols=[['personal_power','개인'],['hero_total','총영웅'],['single_hero','단일영웅'],['mystic_trial','신비한 시련'],['master_power','거장'],['pet_power','펫'],['research_power','연구']];
@@ -274,4 +336,63 @@ function loadKvk(){
   }).catch(e=>{document.getElementById('s').textContent='불러오기 실패 · 새로고침해 주세요';});
 }
 
+
+// client table: base star curve and generation multipliers
+var STAR=[25.25,41.23,63.60,94.92,138.77,200.16];
+var SMUL={1:1.0,2:1.2,3:1.45,4:1.85,5:2.22,6:2.70};
+var GMUL={1:1.0,2:1.2,3:1.4,4:1.85,5:2.22,6:2.67};
+function gv(id){var e=document.getElementById(id);return e?Number(e.value)||0:0;}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function heroStat(gen,star,gear){
+ gen=clamp(Math.round(gen),1,6); star=clamp(Math.round(star),0,5); gear=clamp(Math.round(gear),0,10);
+ var atk=STAR[star]*SMUL[gen];          // attack & defense
+ var leth=gear*5*GMUL[gen];             // lethality & health
+ return {atk:atk,leth:leth,power:(1+atk/100)*(1+leth/100)};
+}
+function fmt(n){return n.toFixed(2);}
+function calcAll(){
+ var a=heroStat(gv('hGenA'),gv('hStarA'),gv('hGearA'));
+ var b=heroStat(gv('hGenB'),gv('hStarB'),gv('hGearB'));
+ var e=document.getElementById('heroCalc');
+ if(e)e.innerHTML='지금 영웅 공격·방어 +'+fmt(a.atk)+'% · 치명타·체력 +'+fmt(a.leth)+'%<br>'+
+  '새 영웅 공격·방어 +'+fmt(b.atk)+'% · 치명타·체력 +'+fmt(b.leth)+'%<br>'+
+  '<b>'+(b.power>=a.power?'지금 교체가 이득이에요':'아직 교체하면 손해예요')+' ('+fmt(b.power/a.power*100-100)+'%)</b>';
+ var g1=heroStat(gv('gGen'),0,gv('gNow')), g2=heroStat(gv('gGen'),0,gv('gGoal'));
+ e=document.getElementById('gearCalc');
+ if(e){var base=gv('gLeth');
+  e.innerHTML='치명타·체력 +'+fmt(g1.leth)+'% → +'+fmt(g2.leth)+'% (+'+fmt(g2.leth-g1.leth)+'%)<br>'+
+  '내 치명타 기준 실제 데미지 +'+fmt((100+base+g2.leth)/(100+base+g1.leth)*100-100)+'%';}
+ var front=0,back=0;
+ [1,2].forEach(function(i){front+=heroStat(gv('aG'+i),gv('aS'+i),0).atk;});
+ [3,4,5].forEach(function(i){back+=heroStat(gv('aG'+i),gv('aS'+i),0).atk;});
+ e=document.getElementById('arenaCalc');
+ if(e)e.innerHTML='앞줄 버티는 힘 합 +'+fmt(front)+'%<br>뒷줄 때리는 힘 합 +'+fmt(back)+'%<br>팀 합계 +'+fmt(front+back)+'%';
+ e=document.getElementById('petCalc');
+ if(e){var dmg=(100+gv('pMyAtk')+gv('pAtk'))/(100+gv('pMyAtk'))*(100+gv('pMyLeth')+gv('pLeth'))/(100+gv('pMyLeth'));
+  e.innerHTML='궁병 데미지 +'+fmt(dmg*100-100)+'%<br>보병 체력 제련 +'+fmt(gv('pHp'))+'% · 부대 방어 +'+fmt(gv('pDef'))+'%';}
+ e=document.getElementById('masterCalc');
+ if(e)e.innerHTML='수치 '+fmt(gv('mBase'))+'% → '+fmt(gv('mBase')+gv('mPct'))+'%<br>실제 효과 +'+fmt((100+gv('mBase')+gv('mPct'))/(100+gv('mBase'))*100-100)+'%';
+}
+document.querySelectorAll('input').forEach(function(el){
+ var v=localStorage.getItem('sim_'+el.id); if(v!==null&&el.type!=='checkbox')el.value=v;
+ el.addEventListener('input',function(){localStorage.setItem('sim_'+el.id,el.value);calcAll();});
+});
+calcAll();
+
+var BEST={
+1:{bear:'아마데우스 · 자벨 · 사울',pvp:'아마데우스 · 자벨 · 사울',def:'자벨 · 헬가 · 사울',arena:'앞 하워드·헬가 / 뒤 다이애나·자벨·첸코'},
+2:{bear:'아마데우스 · 힐데 · 마린',pvp:'조이 · 힐데 · 마린',def:'조이 · 힐데 · 마린',arena:'앞 조이·하워드 / 뒤 마린·다이애나·첸코'},
+3:{bear:'아마데우스 · 페트라 · 마린',pvp:'에릭 · 페트라 · 예거',def:'에릭 · 페트라 · 예거',arena:'앞 에릭·조이 / 뒤 예거·페트라·마린'},
+4:{bear:'알카 · 마르고 · 로사',pvp:'알카 · 마르고 · 로사',def:'알카 · 마르고 · 로사',arena:'앞 알카·에릭 / 뒤 로사·마르고·예거'},
+5:{bear:'알카 · 마르고 · 로사 (비비안 조이너)',pvp:'용비 · 스루드 · 비비안',def:'알카 · 마르고 · 로사',arena:'앞 용비·알카 / 뒤 비비안·스루드·로사'},
+6:{bear:'알카 · 마르고 · 로사',pvp:'트리톤 · 소피아 · 양',def:'트리톤 · 소피아 · 양',arena:'앞 트리톤·용비 / 뒤 양·소피아·비비안'}};
+function bestRally(){
+ var g=clamp(Math.round(gv('myGen'))||5,1,6); var b=BEST[g];
+ var e=document.getElementById('bestRally');
+ if(e)e.innerHTML=g+'세대 기준<br>곰사냥: '+b.bear+'<br>PVP 공격: '+b.pvp+'<br>수성: '+b.def+'<br>아레나: '+b.arena+'<br>토벌·신비한 시련: '+b.pvp;
+ var o=document.getElementById('govOut');
+ if(o)o.textContent='영주 장비 '+gv('govGear')+'단계 · 보석 '+gv('govCharm')+'레벨 (모든 행군 적용)';
+}
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',bestRally);});
+bestRally();
 </script></body></html>

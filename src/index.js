@@ -38,9 +38,9 @@ async function collect(env){
   out[HOME]=await collectKingdom(env,HOME);
   out[AWAY]=await collectKingdom(env,AWAY);
   const now=new Date().toISOString();
-  await env.DB.prepare(`INSERT INTO kvk_snapshot(id,home,away,payload,updated_at) VALUES(1,?,?,?,?)
-    ON CONFLICT(id) DO UPDATE SET home=excluded.home,away=excluded.away,payload=excluded.payload,updated_at=excluded.updated_at`)
-    .bind(HOME,AWAY,JSON.stringify({v:VER,data:out}),[STRIPPED]
+  const payload=JSON.stringify({v:VER,data:out});
+  const stmt=env.DB.prepare("INSERT INTO kvk_snapshot(id,home,away,payload,updated_at) VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET home=excluded.home,away=excluded.away,payload=excluded.payload,updated_at=excluded.updated_at");
+  await stmt.bind(HOME,AWAY,payload,now).run();
   return {home:HOME,away:AWAY,status:'종합 완료',updatedAt:now,rows:out};
 }
 export default {

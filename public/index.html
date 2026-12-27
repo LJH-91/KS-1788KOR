@@ -51,6 +51,18 @@ tbody tr{cursor:pointer}
 .legend b{color:var(--gold)}
 #compare .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .diff-up{color:#7ee2a0}.diff-down{color:#ff9a7a}
+select{background:#0a0f1a;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px 12px;width:170px;font-size:15px}
+:root{--bg:#171512;--panel:#241f16;--panel2:#2e2718;--line:#57451f;--txt:#f5eedd;--mut:#c9b98f;--acc:#d9a441;--gold:#f2c14e}
+body{background:radial-gradient(900px 420px at 85% -5%,#3a2f14 0,transparent 60%),var(--bg)}
+header{background:rgba(23,21,18,.92)}
+nav button.on{background:var(--acc);color:#1a1408}
+.card{background:linear-gradient(180deg,#332a17,#241f16);border:1px solid #6b5525;border-radius:14px}
+h3{background:linear-gradient(90deg,#c9a24d,#a8832f);color:#1a1408;padding:8px 14px;border-radius:10px}
+.result{color:var(--gold)}
+select,input{background:#14110b;border:1px solid #6b5525}
+.fbar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0;font-weight:800;color:#1a1408}
+.fbar div{display:flex;align-items:center;justify-content:center;min-width:0}
+.stage{display:inline-block;background:#1a1408;color:var(--gold);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;margin-right:8px}
 </style></head><body>
 <header><div class="wrap">
  <div class="bar"><div class="logo" id="logo">KOR <span>1788</span></div><div class="tag">1788서버 KOR 연맹 · 가이드와 계산 도구</div></div>
@@ -69,22 +81,13 @@ tbody tr{cursor:pointer}
 </section>
 
 <section id="tab-schedule"><div class="kicker">Calendar</div><h2>일정</h2>
- <p class="lead">1788서버는 2026년 3월 1일 기준으로 계산해요. 시간은 한국시간(KST), 게임 시간은 UTC라 한국시간이 9시간 빨라요.</p>
- <div class="card"><div class="role">오늘 기준</div><div class="big-num" id="ageOut"></div><p id="nextGen"></p></div>
- <h3>세대 일정</h3>
- <div class="card" style="overflow-x:auto"><table>
- <tr><th>세대</th><th>영웅</th><th>펫</th><th>거장</th></tr>
- <tr><td>1세대</td><td>개막</td><td>약 55일</td><td>-</td></tr>
- <tr><td>2세대</td><td>약 50일</td><td>약 72일</td><td>-</td></tr>
- <tr><td>3세대</td><td>약 113일</td><td>약 113일</td><td>약 113일</td></tr>
- <tr><td>4세대</td><td>약 197일</td><td>약 197일</td><td>-</td></tr>
- <tr><td>5세대</td><td>약 281일</td><td>약 281일</td><td>-</td></tr>
- <tr><td>6세대</td><td>약 365일</td><td>약 365일</td><td>-</td></tr></table></div>
- <h3>시간 변환</h3>
- <div class="card"><label>게임 시간(UTC) 시 <input id="utcH" inputmode="numeric" value="12"></label><div class="result" id="kstOut"></div></div>
- <h3>일정 출처</h3><div class="card">
-<p><a href="https://kingshotoptimizer.com/kingdom-timeline/1788/" target="_blank" rel="noopener">1788 신규 업데이트 일정</a></p>
-<p><a href="https://kingshotoptimizer.com/kingdom-calendar/1788/" target="_blank" rel="noopener">1788 주기성 이벤트 일정</a></p></div></section>
+<p class="lead">1788서버 오픈일 기준으로 계산한 타임라인과 달력이에요. 날짜는 예상일이라 실제와 며칠 차이날 수 있어요.</p>
+<div class="card"><div class="role">오늘 기준</div><div class="big-num" id="ageOut"></div><p id="nextGen"></p></div>
+<h3>이번 달 달력</h3><div class="card" id="calBox" style="overflow-x:auto"></div>
+<h3>타임라인</h3><div id="timeline"></div>
+<h3>시간 변환</h3>
+<div class="card"><label>게임 시간(UTC) 시 <input id="utcH" inputmode="numeric" value="12"></label><div class="result" id="kstOut"></div></div>
+</section>
 
 <section id="tab-kvk"><div class="kicker">Kingdom vs Kingdom</div><h2>KVK 1788 대 1817</h2>
  <p class="lead" id="s">확인 중</p><div id="summary"></div>
@@ -92,7 +95,25 @@ tbody tr{cursor:pointer}
  <div id="compare"></div><div id="out"></div></section>
 
 <section id="tab-bear"><div class="kicker">Bear Hunt</div><h2>곰사냥</h2>
- <p class="lead">리더 조합과 조이너, 병력 비율을 한 번에 봐요.</p>
+ <p class="lead">리더 조합과 조이너, 병력 비율을 한 번에 봐요.</p><h3><span class="stage">1단계</span>내 능력치</h3>
+<div class="card"><p>전투 보고서 보너스 상세의 공격력과 파괴력을 골라 맞추세요. 아래 계산기에 바로 반영돼요.</p>
+<div class="fbar" id="fbar"></div><div class="result" id="bearBig"></div>
+<div id="commonForm"></div></div>
+<h3><span class="stage">2단계</span>집결대장 영웅</h3>
+<div class="card">
+<label>보병 영웅 <select id="leadInf"></select></label>
+<label>기병 영웅 <select id="leadCav"></select></label>
+<label>궁병 영웅 <select id="leadArc"></select></label>
+<label>합류자 1 <select id="join1"></select></label>
+<label>합류자 2 <select id="join2"></select></label>
+<label>합류자 3 <select id="join3"></select></label>
+<label>합류자 4 <select id="join4"></select></label>
+<p>합류자는 첫 번째 스킬만, 처음 네 명까지 적용돼요.</p></div>
+<h3><span class="stage">3단계</span>펫 · 거장</h3>
+<div class="card">
+<label>베라(Valora) 점수 증가 <select id="valoraLv"></select></label>
+<label>전투 펫 <select id="bearPetSel"></select></label>
+</div>
  <div class="grid">
   <div class="card"><h4>리더 최고 조합</h4><p>페트라 · 로사. 페트라는 항상 들어가요.</p></div>
   <div class="card"><h4>조이너</h4><p>첸코 · 아마네 · 연우 · 마르고 · 비비안. 앞 4명의 원정 첫 스킬이 전체 집결에 적용돼요.</p></div>
@@ -323,7 +344,7 @@ function renderCompare(){
   box.innerHTML=h+'</table></div>';
 }
 function loadKvk(){
-  fetch('/api/kvk').then(r=>r.json()).then(d=>{kvkData=d;
+  fetch('/api/kvk?t='+Date.now()).then(r=>r.json()).then(d=>{kvkData=d;
     document.getElementById('s').textContent=d.status+(d.updatedAt?' · 마지막 종합 '+new Date(d.updatedAt).toLocaleString('ko-KR')+' · 3시간마다 자동 종합':'');
     const home=(d.rows&&d.rows[d.home])||[];
     const away=(d.rows&&d.rows[d.away])||[];
@@ -333,7 +354,7 @@ function loadKvk(){
       '<div class="cards">'+card(d.home,home)+'<div class="vsmark">VS</div>'+card(d.away,away)+'</div>'
       +'<div class="vbar"><div class="l" style="width:'+(hs/total*100)+'%"></div><div class="r" style="width:'+(as/total*100)+'%"></div></div>';
     document.getElementById('out').innerHTML='<div class="vs">'+table(d.home,home,away)+table(d.away,away,home)+'</div>';
-  }).catch(e=>{document.getElementById('s').textContent='불러오기 실패 · 새로고침해 주세요';});
+  }).catch(e=>{document.getElementById('s').innerHTML='불러오기 실패: '+e.message+' <button onclick="loadKvk()">다시 불러오기</button>';});
 }
 
 
@@ -396,4 +417,111 @@ function bestRally(){
 document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',bestRally);});
 bestRally();
 if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);
+
+var OPEN=new Date(2026,2,1);
+var MILES=[
+[0,'1세대 영웅','아마데우스 · 헬가 · 자벨 · 사울'],[50,'2세대 영웅','조이 · 힐데 · 마린'],
+[55,'1세대 펫','회색늑대 · 스라소니 · 들소'],[72,'2세대 펫','치타 · 무스'],
+[113,'3세대 영웅','에릭 · 페트라 · 예거'],[113,'3세대 펫','사자 · 회색곰'],
+[113,'거장 오픈','베라 · 판 · 로만'],[150,'거장 추가','카스티야'],
+[197,'4세대 영웅','알카 · 마르고 · 로사'],[197,'4세대 펫','거대 코뿔소 · 거대 들소'],
+[197,'거장 추가','기네 · 윌슨'],[281,'5세대 영웅','용비 · 스루드 · 비비안'],
+[281,'5세대 펫','검은표범 · 거대 무스'],[281,'거장 추가','이스노 · 아이나'],
+[365,'6세대 영웅','트리톤 · 소피아 · 양'],[365,'6세대 펫','철갑 코끼리 · 백사자'],
+[449,'7세대 영웅','불명확(Charles · Ava · Wee & Woo)']];
+function mileDate(d){var t=new Date(OPEN);t.setDate(t.getDate()+d);return t;}
+function dstr(t){return t.getFullYear()+'년 '+(t.getMonth()+1)+'월 '+t.getDate()+'일';}
+(function(){
+ var today=new Date(); today.setHours(0,0,0,0);
+ var age=Math.floor((today-OPEN)/86400000)+1;
+ var a=document.getElementById('ageOut'); if(a)a.textContent='서버 '+age+'일째 · 오픈 '+dstr(OPEN);
+ var next=MILES.find(function(m){return mileDate(m[0])>today;});
+ var ng=document.getElementById('nextGen');
+ if(ng&&next)ng.textContent='다음은 '+next[1]+', '+dstr(mileDate(next[0]))+' 예상';
+ var tl=document.getElementById('timeline');
+ if(tl)tl.innerHTML=MILES.map(function(m){
+   var t=mileDate(m[0]), past=t<=today;
+   return '<div class="card" style="margin:8px 0;opacity:'+(past?'.55':'1')+'"><div class="role">'+dstr(t)+' · 서버 '+(m[0]+1)+'일째'+(past?' · 지남':'')+'</div><div class="name">'+m[1]+'</div><p>'+m[2]+'</p></div>';
+ }).join('');
+ var cal=document.getElementById('calBox');
+ if(cal){
+   var y=today.getFullYear(), mo=today.getMonth();
+   var first=new Date(y,mo,1), last=new Date(y,mo+1,0);
+   var marks={};
+   MILES.forEach(function(m){var t=mileDate(m[0]); if(t.getFullYear()===y&&t.getMonth()===mo)marks[t.getDate()]=m[1];});
+   var s='<b>'+y+'년 '+(mo+1)+'월</b><table><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr><tr>';
+   for(var k=0;k<first.getDay();k++)s+='<td></td>';
+   for(var d=1;d<=last.getDate();d++){
+     if((first.getDay()+d-1)%7===0&&d>1)s+='</tr><tr>';
+     s+='<td style="'+(d===today.getDate()?'background:rgba(90,162,255,.25);font-weight:800':'')+'">'+d+(marks[d]?'<br><span style="color:#f2c14e;font-size:11px">'+marks[d]+'</span>':'')+'</td>';
+   }
+   cal.innerHTML=s+'</tr></table>';
+ }
+})();
+
+// turn numeric typing into pick-from-list selects
+function range(a,b,step,suffix){var o=[];for(var v=a;v<=b;v+=step)o.push([v,v+(suffix||'')]);return o;}
+function optsFor(id){
+ if(/Gen|myGen/.test(id))return range(1,6,1,'세대');
+ if(/Star|^aS/.test(id))return range(0,5,1,'성');
+ if(/Gear|gNow|gGoal/.test(id)&&!/gov/.test(id))return range(0,10,1,'레벨');
+ if(id==='bearTG')return range(0,10,1,'단계');
+ if(id==='govGear')return range(0,50,1,'단계');
+ if(id==='govCharm')return range(0,20,1,'레벨');
+ if(id==='bearTotal')return [30000,50000,70000,85000,90000,95000,100000,110000,120000].map(function(v){return [v,v.toLocaleString()+'명'];});
+ if(id==='utcH')return range(0,23,1,'시');
+ if(/Atk|Leth|pDef|pHp|mPct/.test(id))return range(0,1500,25,'%');
+ if(/mBase|gLeth|pMy/.test(id))return range(0,2000,50,'%');
+ if(/price|value/.test(id))return null;
+ return null;
+}
+document.querySelectorAll('input[inputmode="numeric"]').forEach(function(inp){
+ var opts=optsFor(inp.id); if(!opts)return;
+ var sel=document.createElement('select'); sel.id=inp.id;
+ var cur=localStorage.getItem('sim_'+inp.id); if(cur===null)cur=inp.value;
+ opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
+ // pick closest option to saved value
+ var best=opts[0][0],bd=1e18;
+ opts.forEach(function(o){var d=Math.abs(o[0]-Number(cur));if(d<bd){bd=d;best=o[0];}});
+ sel.value=best;
+ inp.replaceWith(sel);
+ sel.addEventListener('change',function(){
+   localStorage.setItem('sim_'+sel.id,sel.value);
+   if(window.calcAll)calcAll(); if(window.bearRec)bearRec(); if(window.bestRally)bestRally();
+ });
+});
+if(window.calcAll)calcAll(); if(window.bearRec)bearRec(); if(window.bestRally)bestRally();
+
+var HEROES={inf:['아마데우스 · 1세대','헬가 · 1세대','조이 · 2세대','에릭 · 3세대','알카 · 4세대','용비 · 5세대','트리톤 · 6세대'],
+cav:['자벨 · 1세대','힐데 · 2세대','페트라 · 3세대','마르고 · 4세대','스루드 · 5세대','소피아 · 6세대'],
+arc:['사울 · 1세대','마린 · 2세대','예거 · 3세대','로사 · 4세대','비비안 · 5세대','양 · 6세대']};
+var JOINERS=['영웅 없음','첸코','아마네','연우','마르고','비비안','아마데우스','페트라','로사'];
+function fillSel(id,opts){var e=document.getElementById(id);if(!e)return;
+ opts.forEach(function(o){var op=document.createElement('option');op.textContent=o;e.appendChild(op);});
+ var v=localStorage.getItem('sim_'+id); if(v)e.value=v;
+ e.addEventListener('change',function(){localStorage.setItem('sim_'+id,e.value);});}
+fillSel('leadInf',HEROES.inf);fillSel('leadCav',HEROES.cav);fillSel('leadArc',HEROES.arc);
+[1,2,3,4].forEach(function(i){fillSel('join'+i,JOINERS);});
+fillSel('valoraLv',['미사용','Lv.5 · +15%','Lv.8 · +24%','Lv.11 · +30%']);
+fillSel('bearPetSel',['미사용','거대 코뿔소','거대 들소','검은표범','거대 무스']);
+// formation bar + common formations, hooked into bearRec output
+var _bearRec=window.bearRec;
+window.bearRec=function(){ if(_bearRec)_bearRec();
+ var t=Number((document.getElementById('bearTotal')||{}).value)||95000;
+ var v=function(id){return Number((document.getElementById(id)||{}).value)||0;};
+ var s=[1*(1+v('infAtk')/100)*(1+v('infLeth')/100),3*(1+v('cavAtk')/100)*(1+v('cavLeth')/100),4.4*(1+v('bearAtk')/100)*(1+v('bearLeth')/100)];
+ var sq=s.map(function(x){return x*x;}),sum=sq[0]+sq[1]+sq[2];
+ var pct=sq.map(function(x){return x/sum*100;});
+ var dmg=function(p){return s[0]*Math.sqrt(p[0])+s[1]*Math.sqrt(p[1])+s[2]*Math.sqrt(p[2]);};
+ var opt=dmg(pct);
+ var fb=document.getElementById('fbar');
+ if(fb)fb.innerHTML='<div style="background:#7fb2e5;width:'+pct[0]+'%">'+pct[0].toFixed(0)+'%</div><div style="background:#e58a5a;width:'+pct[1]+'%">'+pct[1].toFixed(0)+'%</div><div style="background:#d9a441;width:'+pct[2]+'%">'+pct[2].toFixed(0)+'%</div>';
+ var bb=document.getElementById('bearBig');
+ if(bb)bb.innerHTML='추천 편성 '+pct.map(function(p){return p.toFixed(1);}).join(' / ')+'<br><span style="font-size:14px;color:#c9b98f">보병 '+Math.round(t*pct[0]/100).toLocaleString()+' · 기병 '+Math.round(t*pct[1]/100).toLocaleString()+' · 궁병 '+Math.round(t*pct[2]/100).toLocaleString()+'</span>';
+ var cf=document.getElementById('commonForm');
+ if(cf){var rows=[[10,30,60,'1세대 가이드'],[10,20,70,'2세대 가이드'],[10,10,80,'3세대 가이드'],[5,5,90,''],[1,10,89,'4세대 이상 가이드'],[33,33,34,'균등 분배']];
+  cf.innerHTML='<table><tr><th>자주 쓰는 편성</th><th>최대 대비</th></tr>'+rows.map(function(r){
+   return '<tr><td>'+r[0]+' / '+r[1]+' / '+r[2]+(r[3]?' · '+r[3]:'')+'</td><td>'+(dmg(r)/opt*100).toFixed(1)+'%</td></tr>';}).join('')+'</table>';}
+};
+window.bearRec();
 </script></body></html>

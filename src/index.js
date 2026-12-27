@@ -47,7 +47,7 @@ export default {
   async fetch(request, env) {
     const url=new URL(request.url);
     if(url.pathname==='/api/kvk'){
-      await ensure(env);
+      try{ await ensure(env); }catch(e){ return Response.json({home:HOME,away:AWAY,status:'DB 연결 실패: '+e.message,rows:{}}); }
       const row=await env.DB.prepare('SELECT home,away,payload,updated_at FROM kvk_snapshot WHERE id=1').first();
       let old=null;
       if(row){ try{ const p=JSON.parse(row.payload||'{}'); old=p.data||p; if(p.v===VER) return Response.json({home:row.home,away:row.away,status:'종합 완료',updatedAt:row.updated_at,rows:p.data}); }catch(e){} }

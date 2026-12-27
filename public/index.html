@@ -1,15 +1,34 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOR 1788</title>
 <style>
-body{font-family:sans-serif;background:#0b1220;color:#fff;padding:16px;margin:0}
-table{border-collapse:collapse;width:100%;font-size:12px}
-td,th{border-bottom:1px solid #26334d;padding:5px 4px;text-align:right;white-space:nowrap}
-td:nth-child(2),th:nth-child(2){text-align:left;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+*{box-sizing:border-box}body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0b1220;color:#e8edf7;padding:18px;margin:0}
+h1{margin:0;font-size:30px}h2{margin:18px 0 4px}.sub{color:#9fb0cc;margin:4px 0}
+.cards{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:16px 0}
+.card{background:#131e33;border:1px solid #26334d;border-radius:14px;padding:14px}
+.card .kid{font-size:13px;color:#9fb0cc}.card .big{font-size:30px;font-weight:800;margin:2px 0}
+.card .row{display:flex;justify-content:space-between;color:#c6d2e8;font-size:13px;padding:2px 0}
+.vsmark{align-self:center;font-weight:800;color:#7f93b8}
+.bar{height:10px;background:#26334d;border-radius:6px;overflow:hidden;display:flex;margin:4px 0 14px}
+.bar .l{background:#4da3ff}.bar .r{background:#ff7a59}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.side{min-width:0;overflow-x:auto}
-.side h3{margin:8px 0}
-@media(max-width:900px){.vs{grid-template-columns:1fr 1fr;gap:8px}table{font-size:11px}td,th{padding:4px 3px}}
+.side{min-width:0;overflow-x:auto;background:#101a2e;border:1px solid #22314e;border-radius:14px;padding:10px}
+.side h3{margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{position:sticky;top:0;background:#16233c;color:#9fb0cc;font-weight:600}
+td,th{border-bottom:1px solid #22314e;padding:6px 4px;text-align:right;white-space:nowrap}
+td:nth-child(2),th:nth-child(2){text-align:left;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.win{color:#ffd166;font-weight:700}
+.rank{display:inline-block;min-width:20px;text-align:center;border-radius:6px;background:#22314e;padding:1px 4px}
+.top3{background:#8a6d1f;color:#fff}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.vsmark{display:none}.vs{grid-template-columns:1fr 1fr;gap:8px}table{font-size:11px}td,th{padding:5px 3px}.card .big{font-size:24px}}
 </style></head>
-<body><h1>KOR 1788</h1><p>R5(국왕) 규르쉐쉐</p><h2>KVK 1788 대 1817</h2><p id="s">확인 중</p><div id="out"></div>
+<body>
+<h1>KOR 1788</h1>
+<p class="sub">R5(국왕) 규르쉐쉐</p>
+<h2>KVK 1788 대 1817</h2>
+<p class="sub" id="s">확인 중</p>
+<div id="summary"></div>
+<div id="out"></div>
 <script>
 const cols=[['personal_power','개인'],['hero_total','총영웅'],['single_hero','단일영웅'],['mystic_trial','신비한 시련'],['master_power','거장'],['pet_power','펫'],['research_power','연구']];
 function fmt(v){
@@ -21,15 +40,38 @@ function fmt(v){
   }
   return v.toLocaleString();
 }
-function table(kid,rows){
+const sum=(rows,k)=>rows.reduce((a,p)=>a+(Number(p[k])||0),0);
+function card(kid,rows){
+  return '<div class="card"><div class="kid">'+kid+'서버 상위 30 합계</div>'
+    +'<div class="big">'+fmt(sum(rows,'personal_power'))+'</div>'
+    +'<div class="row"><span>평균 개인</span><b>'+fmt(sum(rows,'personal_power')/Math.max(rows.length,1))+'</b></div>'
+    +'<div class="row"><span>총영웅 합계</span><b>'+fmt(sum(rows,'hero_total'))+'</b></div>'
+    +'<div class="row"><span>거장 합계</span><b>'+fmt(sum(rows,'master_power'))+'</b></div>'
+    +'<div class="row"><span>펫 합계</span><b>'+fmt(sum(rows,'pet_power'))+'</b></div>'
+    +'<div class="row"><span>연구 합계</span><b>'+fmt(sum(rows,'research_power'))+'</b></div></div>';
+}
+function table(kid,rows,other){
   let h='<div class="side"><h3>'+kid+'서버 상위 '+rows.length+'</h3><table><tr><th>순위</th><th>이름</th>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>';
-  rows.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+p.name+'</td>'+cols.map(c=>'<td>'+fmt(p[c[0]])+'</td>').join('')+'</tr>'});
+  rows.forEach((p,i)=>{
+    const o=other[i]||{};
+    h+='<tr><td><span class="rank'+(i<3?' top3':'')+'">'+(i+1)+'</span></td><td>'+p.name+'</td>'
+      +cols.map(c=>{
+        const v=p[c[0]], ov=o[c[0]];
+        const win=(v!=null&&ov!=null&&Number(v)>Number(ov))?' class="win"':'';
+        return '<td'+win+'>'+fmt(v)+'</td>';
+      }).join('')+'</tr>';
+  });
   return h+'</table></div>';
 }
 fetch('/api/kvk').then(r=>r.json()).then(d=>{
- document.getElementById('s').textContent=d.status+(d.updatedAt?' · 마지막 종합 '+new Date(d.updatedAt).toLocaleString('ko-KR'):'');
+ document.getElementById('s').textContent=d.status+(d.updatedAt?' · 마지막 종합 '+new Date(d.updatedAt).toLocaleString('ko-KR')+' · 3시간마다 자동 종합':'');
  const home=(d.rows&&d.rows[d.home])||[];
  const away=(d.rows&&d.rows[d.away])||[];
- document.getElementById('out').innerHTML='<div class="vs">'+table(d.home,home)+table(d.away,away)+'</div>';
+ const hs=sum(home,'personal_power'), as=sum(away,'personal_power');
+ const total=hs+as||1;
+ document.getElementById('summary').innerHTML=
+   '<div class="cards">'+card(d.home,home)+'<div class="vsmark">VS</div>'+card(d.away,away)+'</div>'
+   +'<div class="bar"><div class="l" style="width:'+(hs/total*100)+'%"></div><div class="r" style="width:'+(as/total*100)+'%"></div></div>';
+ document.getElementById('out').innerHTML='<div class="vs">'+table(d.home,home,away)+table(d.away,away,home)+'</div>';
 }).catch(e=>{document.getElementById('s').textContent='불러오기 실패'});
 </script></body></html>

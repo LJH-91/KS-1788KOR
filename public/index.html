@@ -22,7 +22,7 @@ h2{font-size:30px;margin:4px 0 6px;letter-spacing:-.01em}h3{font-size:17px;margi
 .card h4{margin:0 0 6px;font-size:15.5px}.card p{margin:0;color:var(--mut);font-size:13.5px}
 .prof{display:flex;gap:14px;align-items:center}
 .prof img{width:56px;height:56px;border-radius:14px;object-fit:cover;object-position:center 20%}
-.prof.big img{width:84px;height:84px;border-radius:18px}
+.prof.big img{width:84px;height:84px;border-radius:18px}.prof.big{max-width:420px}
 .role{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.06em}
 .name{font-size:18px;font-weight:750}.en{color:var(--mut);font-size:12.5px}
 ul{margin:0;padding-left:18px;color:#d6deee}li{margin:5px 0}
@@ -74,7 +74,7 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>곰사냥</h4><p>연맹 공지로 정한 시간에 집결해요. 리더와 조이너는 곰 메뉴에서 확인해요.</p></div>
   <div class="card"><h4>KVK</h4><p>상대는 1817서버예요. 준비 단계에서는 자원과 가속을 아껴요.</p></div>
   <div class="card"><h4>이벤트 주기</h4><p>서버 열린 날짜 기준 주기 계산을 이 자리에 붙일 거예요.</p></div>
- </div></section>
+ </div><h3>시간 변환</h3><div class="card"><label>겜시간(UTC) 시 <input id="utcH" inputmode="numeric" value="12"></label><div class="result" id="kstOut"></div></div><h3>서버 나이 계산</h3><div class="card"><label>서버 열린 날 <input id="openDate" type="date" value="2026-09-01"></label><div class="result" id="ageOut"></div><p>열린 날을 넣으면 오늘 기준 며칠째인지 나와요. 세대와 이벤트 주기는 이 날짜 기준으로 맞춰요.</p></div></section>
 
 <section id="tab-kvk"><div class="kicker">Kingdom vs Kingdom</div><h2>KVK 1788 대 1817</h2>
  <p class="lead" id="s">확인 중</p><div id="summary"></div>
@@ -95,14 +95,14 @@ tbody tr{cursor:pointer}
   <label>기병 % <input id="bearCav" inputmode="numeric" value="10"></label>
   <div class="result" id="bearOut"></div>
   <p>궁병은 나머지예요. 조이너 본인 데미지는 자기 병력수와 비율, TG 단계로 정해져요.</p>
- </div></section>
+ </div><h3>비율 기준</h3><div class="card"><table><tr><th>구성</th><th>보병 / 기병 / 궁병</th><th>쓰는 경우</th></tr><tr><td>기본</td><td>1 / 10 / 89</td><td>궁병 위주 기본형</td></tr><tr><td>극단형</td><td>1 / 1 / 98</td><td>기병 스킬이 필요 없을 때 검토</td></tr><tr><td>안정형</td><td>10 / 20 / 70</td><td>세대가 낮거나 궁병이 부족할 때</td></tr></table><p>기병 없이 스킬이 안 터지면 리틀페라를 활용해요.</p></div><h3>조이너 순서</h3><div class="card"><p>첸코 · 아마네 · 연우 · 마르고 · 비비안 순으로 보고, 앞 4명의 원정 첫 스킬이 적용돼요. 비비안은 있어도 없어도 데미지 차이를 비교해서 정해요.</p></div></section>
 
 <section id="tab-arena"><div class="kicker">Arena</div><h2>아레나</h2>
  <p class="lead">방어팀은 상대가 보고 치는 팀이라, 공격팀보다 교체 시기가 중요해요.</p>
  <div class="grid">
   <div class="card"><h4>기본 원칙</h4><p>가장 강한 영웅 3명을 앞에 세우고, 전무(Widget) 레벨이 높은 영웅을 우선해요.</p></div>
   <div class="card"><h4>세대 교체</h4><p>새 세대 영웅은 별과 전무가 받쳐줄 때 교체해요. 나오자마자 바꾸면 약해져요.</p></div>
- </div></section>
+ </div><h3>교체 체크</h3><div class="card"><ul><li>새 영웅 별과 전무가 기존 영웅을 넘었는지 봐요</li><li>약점이 드러나는 방어 조합은 피해요</li></ul></div><h3>내 방어팀</h3><div class="card"><label>1번 영웅 <input id="arena1"></label><label>2번 영웅 <input id="arena2"></label><label>3번 영웅 <input id="arena3"></label><p>이 기기에 저장돼요.</p></div></section>
 
 <section id="tab-hero"><div class="kicker">Heroes</div><h2>영웅</h2>
  <p class="lead">세대별로 누구를 키우고 누구를 건너뛸지 정해요.</p>
@@ -110,7 +110,7 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>5세대</h4><p>건너뛰기 세대로 봐요. 1~2명만 육성하고, 공조는 아껴요.</p></div>
   <div class="card"><h4>6세대 양</h4><p>궁병 양을 위해 공조와 자원을 모아둬요.</p></div>
   <div class="card"><h4>곰 핵심</h4><p>페트라 · 로사가 리더, 첸코 · 아마네 · 연우 · 마르고 · 비비안이 조이너예요.</p></div>
- </div></section>
+ </div><h3>세대 판단표</h3><div class="card"><table><tr><th>세대</th><th>판단</th><th>이유</th></tr><tr><td>5세대</td><td>1~2명만</td><td>건너뛰기 세대, 공조는 6세대 양 대비</td></tr><tr><td>6세대 양</td><td>집중 육성</td><td>궁병 핵심으로 보고 자원을 모아둠</td></tr></table></div><h3>육성 체크</h3><div class="card"><ul><li>공조는 6세대 양 전까지 아껴요</li><li>5세대는 룰렛 위주로 1~2명만 봐요</li><li>마린과 마르고는 경기장 체감이 비슷해요</li></ul></div><h3>세대별 영웅표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>보병</th><th>기병</th><th>궁병</th><th>룰렛</th></tr><tr><td>1</td><td>개막</td><td>아마데우스 · 헬가</td><td>자벨</td><td>사울</td><td>사울</td></tr><tr><td>2</td><td>약 50일</td><td>조이</td><td>힐데</td><td>마린</td><td>조이</td></tr><tr><td>3</td><td>약 113일</td><td>에릭</td><td>페트라</td><td>예거</td><td>페트라</td></tr><tr><td>4</td><td>약 197일</td><td>알카</td><td>마르고</td><td>로사</td><td>로사</td></tr><tr><td>5</td><td>약 281일</td><td>용비</td><td>스루드</td><td>비비안</td><td>용비</td></tr><tr><td>6</td><td>약 365일</td><td>트리톤</td><td>소피아</td><td>양</td><td>소피아</td></tr></table></div></section>
 
 <section id="tab-master"><div class="kicker">Masters</div><h2>거장</h2>
  <p class="lead">거장은 병종과 역할이 갈려요. 이름 옆 영문을 같이 적었어요.</p>
@@ -123,14 +123,14 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>윌슨 (Wilson)</h4><p>후반 거장</p></div>
   <div class="card"><h4>아이나 (Aina)</h4><p>후반 거장</p></div>
   <div class="card"><h4>이스노 (Isno)</h4><p>후반 거장</p></div>
- </div></section>
+ </div><h3>보는 법</h3><div class="card"><p>거장은 병종 강화 방향이 갈려요. 주력 병종과 맞는 거장부터 올리고, 이름이 헷갈리면 영문 표기로 확인해요.</p></div><h3>우선순위</h3><div class="card"><table><tr><th>단계</th><th>보는 것</th></tr><tr><td>초반</td><td>베라 · 판</td></tr><tr><td>중반</td><td>로만 · 카스티야</td></tr><tr><td>후반</td><td>기네 · 윌슨 · 아이나 · 이스노</td></tr></table></div><h3>거장 역할표</h3><div class="card" style="overflow-x:auto"><table><tr><th>거장</th><th>담당</th><th>핵심</th></tr><tr><td>베라 (Valora)</td><td>곰사냥</td><td>곰 보상과 집결</td></tr><tr><td>판 (Pan)</td><td>일상 수입</td><td>채집 · 정보 임무 · 순금</td></tr><tr><td>로만 (Roman)</td><td>아레나</td><td>아레나 보상</td></tr><tr><td>카스티야 (Cassia)</td><td>전투</td><td>필드 전투 · 집결 규모</td></tr><tr><td>기네 (Guinevere)</td><td>소드랜드</td><td>소드랜드 보상 · 무료 치료</td></tr><tr><td>윌슨 (Wilson)</td><td>연맹 이벤트</td><td>연맹 이벤트 보상</td></tr><tr><td>아이나 (Aena)</td><td>상인 제국</td><td>카라반</td></tr><tr><td>이스노 (Isnor)</td><td>사라진 유적</td><td>유적 전투와 구리</td></tr></table></div></section>
 
 <section id="tab-pet"><div class="kicker">Pets</div><h2>펫</h2>
  <p class="lead">펫은 세대와 먹이 효율을 같이 봐야 해요.</p>
  <div class="grid">
   <div class="card"><h4>육성 원칙</h4><p>한 마리를 끝까지 올리는 게 여러 마리를 얕게 올리는 것보다 나아요.</p></div>
   <div class="card"><h4>먹이</h4><p>먹이는 이벤트 점수가 붙을 때 쓰는 게 효율이 좋아요.</p></div>
- </div></section>
+ </div><h3>먹이 쓰는 법</h3><div class="card"><ul><li>먹이는 한 마리에 몰아서 단계 돌파를 노려요</li><li>이벤트 점수가 붙는 날 쓰면 점수까지 챙겨요</li></ul></div><h3>단계 판단</h3><div class="card"><table><tr><th>상황</th><th>판단</th></tr><tr><td>단계 돌파 직전</td><td>먹이를 몰아서 돌파</td></tr><tr><td>이벤트 점수 날</td><td>먹이 사용으로 점수까지 챙김</td></tr><tr><td>평소</td><td>먹이 아껴두기</td></tr></table></div><h3>세대별 펫표</h3><div class="card" style="overflow-x:auto"><table><tr><th>세대</th><th>열리는 시기</th><th>펫</th><th>쓰임</th></tr><tr><td>1</td><td>약 55일</td><td>회색늑대 · 스라소니 · 들소</td><td>건설 · 체력 · 채집</td></tr><tr><td>2</td><td>약 72일</td><td>치타 · 무스</td><td>일상 · 전투</td></tr><tr><td>3</td><td>약 113일</td><td>사자 · 회색곰</td><td>일상 · 전투</td></tr><tr><td>4</td><td>약 197일</td><td>거대 코뿔소 · 거대 들소</td><td>전투</td></tr><tr><td>5</td><td>약 281일</td><td>검은표범 · 거대 무스</td><td>전투</td></tr><tr><td>6</td><td>약 365일</td><td>철갑 코끼리 · 백사자</td><td>전투</td></tr></table></div></section>
 
 <section id="tab-gear"><div class="kicker">Gear</div><h2>장비</h2>
  <p class="lead">영웅장비는 그 영웅이 이끄는 행군에만, 영주장비는 모든 행군에 적용돼요.</p>
@@ -138,7 +138,7 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>영웅장비</h4><p>주력 리더 영웅부터 올려요. 아레나 팀에도 적용돼요.</p></div>
   <div class="card"><h4>영주장비</h4><p>모든 행군에 붙어서 꾸준한 가치가 있어요. 이벤트 점수 날에 맞춰 올려요.</p></div>
   <div class="card"><h4>전무 (Widget)</h4><p>영웅 전용 장비예요. 주력 영웅 위주로 올려요.</p></div>
- </div></section>
+ </div><h3>강화 순서</h3><div class="card"><ul><li>주력 리더 영웅장비부터 올려요</li><li>영주장비는 이벤트 점수 날에 맞춰 올려요</li><li>전무(Widget)는 주력 영웅 위주로 올려요</li></ul></div><h3>내 장비 메모</h3><div class="card"><label>다음 목표 <input id="gearGoal"></label><p>이 기기에 저장돼요.</p></div></section>
 
 <section id="tab-shop"><div class="kicker">Shop</div><h2>상점 효율 · 계산</h2>
  <p class="lead">가격과 구성 가치를 넣으면 정상가 대비 할인율이 나와요.</p>
@@ -152,7 +152,7 @@ tbody tr{cursor:pointer}
   <div class="card"><h4>무과금</h4><p>이벤트 무료 보상으로 충분한지 먼저 봐요.</p></div>
   <div class="card"><h4>소과금</h4><p>할인율이 가장 꺾이는 첫 구간만 사요.</p></div>
   <div class="card"><h4>중과금 이상</h4><p>섬장식과 영웅 조각을 나눠서 가치를 매겨요.</p></div>
- </div></section>
+ </div><h3>구간 판단</h3><div class="card"><p>할인율이 꺾이는 지점까지가 효율 구간이에요. 그 뒤는 가치가 가격을 못 따라가면 멈춰요.</p></div><h3>구간별 판단</h3><div class="card"><table><tr><th>구간</th><th>기준</th></tr><tr><td>무과금</td><td>무료 보상으로 충분한지</td></tr><tr><td>소과금</td><td>할인율 꺾이는 첫 구간까지</td></tr><tr><td>중과금</td><td>섬장식과 영웅 조각 분리 계산</td></tr><tr><td>고과금</td><td>연결 보상 목표까지 총량 계산</td></tr></table></div></section>
 
 </main>
 <script>
@@ -189,6 +189,12 @@ function eff(){
   const p=Number(document.getElementById('price').value),v=Number(document.getElementById('value').value);
   document.getElementById('eff').textContent=(p>0&&v>0)?('정상가 대비 '+Math.round((1-p/v)*100)+'% 할인 · 가치는 가격의 '+(v/p).toFixed(2)+'배'):'';
 }
+function kst(){var e=document.getElementById('utcH');if(!e)return;var h=Number(e.value)||0;document.getElementById('kstOut').textContent='한국시간 '+(h+9)%24+'시';}var ue=document.getElementById('utcH');if(ue){ue.addEventListener('input',kst);kst();}
+
+function age(){var e=document.getElementById('openDate');if(!e||!e.value)return;var d=Math.floor((Date.now()-new Date(e.value+'T00:00:00'))/86400000)+1;document.getElementById('ageOut').textContent='서버 '+d+'일째';localStorage.setItem('openDate',e.value);}
+var od=document.getElementById('openDate');if(od){var sv=localStorage.getItem('openDate');if(sv)od.value=sv;od.addEventListener('input',age);age();}
+['arena1','arena2','arena3','gearGoal'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var v=localStorage.getItem(id);if(v)e.value=v;e.addEventListener('input',function(){localStorage.setItem(id,e.value);});});
+
 ['price','value'].forEach(id=>document.getElementById(id).addEventListener('input',eff));
 const cols=[['personal_power','개인'],['hero_total','총영웅'],['single_hero','단일영웅'],['mystic_trial','신비한 시련'],['master_power','거장'],['pet_power','펫'],['research_power','연구']];
 function fmt(v){
@@ -215,7 +221,7 @@ function table(kid,rows,other){
   let h='<div class="side"><h3>'+kid+'서버 상위 '+rows.length+'</h3><table class="num"><tr><th>순위</th><th>이름</th>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr>';
   rows.forEach((p,i)=>{
     const o=other[i]||{};
-    h+='<tr><td><span class="rank'+(i<3?' top3':'')+'">'+(i+1)+'</span></td><td>'+p.name+'</td>'
+    h+='<tr data-kid="'+kid+'" data-i="'+i+'" onclick="pick(this)"><td><span class="rank'+(i<3?' top3':'')+'">'+(i+1)+'</span></td><td>'+p.name+'</td>'
       +cols.map(c=>{
         const v=p[c[0]],ov=o[c[0]];
         const win=(v!=null&&ov!=null&&Number(v)>Number(ov))?' class="win"':'';

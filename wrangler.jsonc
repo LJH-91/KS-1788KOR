@@ -9,5 +9,12 @@
     "crons": [
       "0 */3 * * *"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ks1788-db",
+      "database_id": "090fbbc0-4610-4001-959d-ec356289b89f"
+    }
+  ]
 }
